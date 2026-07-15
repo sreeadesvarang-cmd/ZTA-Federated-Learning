@@ -1,0 +1,7 @@
+# Git ignore rules — keep sensitive files out of version control
+.env
+*.pth
+__pycache__/
+*.pyc
+venv/
+.DS_Store

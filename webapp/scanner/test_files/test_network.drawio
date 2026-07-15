@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1"
+              connect="1" arrows="1" fold="1" page="1" pageScale="1"
+              pageWidth="1169" pageHeight="827" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ═══════════════════════════════════════════════════
+         LEVEL 4/5 — ENTERPRISE / CORPORATE NETWORK
+    ═══════════════════════════════════════════════════ -->
+
+    <mxCell id="internet" value="Internet / WAN"
+            style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1"
+            vertex="1" parent="1">
+      <mxGeometry x="500" y="20" width="140" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="corp_server" value="Corporate IT Server&#xa;(Windows Server 2019)"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666"
+            vertex="1" parent="1">
+      <mxGeometry x="200" y="20" width="150" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="corp_net" value="Corporate Network&#xa;192.168.1.0/24"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666"
+            vertex="1" parent="1">
+      <mxGeometry x="380" y="130" width="150" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ews" value="Engineering Workstation&#xa;TIA Portal v17&#xa;192.168.1.50"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656"
+            vertex="1" parent="1">
+      <mxGeometry x="160" y="130" width="170" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════
+         LEVEL 3 — SCADA / SUPERVISORY
+         NOTE: No firewall between L4 and L3 — intentional vulnerability
+    ═══════════════════════════════════════════════════ -->
+
+    <mxCell id="scada_server" value="SCADA Server&#xa;Wonderware InTouch 2020&#xa;10.0.1.10"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366"
+            vertex="1" parent="1">
+      <mxGeometry x="500" y="240" width="160" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="historian" value="OSIsoft PI Historian&#xa;10.0.1.20"
+            style="shape=mxgraph.cisco.servers.standard_server;html=1;pointerEvents=1;
+                   dashed=0;fillColor=#dae8fc;strokeColor=#6c8ebf;sketch=0;fontStyle=1"
+            vertex="1" parent="1">
+      <mxGeometry x="720" y="240" width="140" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="hmi1" value="HMI Station 1&#xa;FactoryTalk View SE&#xa;10.0.1.30"
+            style="rhombus;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366"
+            vertex="1" parent="1">
+      <mxGeometry x="280" y="240" width="150" height="80" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════
+         LEVEL 2 — CONTROL ZONE
+    ═══════════════════════════════════════════════════ -->
+
+    <mxCell id="plc1" value="Siemens S7-1500&#xa;PLC — Water Pump Control&#xa;10.0.2.10"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1"
+            vertex="1" parent="1">
+      <mxGeometry x="200" y="400" width="160" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="plc2" value="Siemens S7-1500&#xa;PLC — Chemical Dosing&#xa;10.0.2.11"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1"
+            vertex="1" parent="1">
+      <mxGeometry x="420" y="400" width="160" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="plc3" value="Allen Bradley ControlLogix&#xa;PLC — Valve Control&#xa;10.0.2.12"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1"
+            vertex="1" parent="1">
+      <mxGeometry x="640" y="400" width="170" height="70" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════
+         LEVEL 1 — FIELD DEVICES
+    ═══════════════════════════════════════════════════ -->
+
+    <mxCell id="sensor1" value="Pressure Transmitter&#xa;PT-101&#xa;10.0.3.10"
+            style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450"
+            vertex="1" parent="1">
+      <mxGeometry x="80" y="560" width="130" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="sensor2" value="Flow Meter&#xa;FT-201&#xa;10.0.3.11"
+            style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450"
+            vertex="1" parent="1">
+      <mxGeometry x="240" y="560" width="130" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="valve1" value="Control Valve&#xa;CV-301 (Motorised)&#xa;10.0.3.20"
+            style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450"
+            vertex="1" parent="1">
+      <mxGeometry x="420" y="560" width="130" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="pump1" value="Main Water Pump&#xa;P-401&#xa;10.0.3.30"
+            style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450"
+            vertex="1" parent="1">
+      <mxGeometry x="640" y="560" width="130" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="rtu1" value="RTU — Remote Site&#xa;DNP3 Outstation&#xa;10.0.3.40"
+            style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450"
+            vertex="1" parent="1">
+      <mxGeometry x="820" y="560" width="140" height="60" as="geometry" />
+    </mxCell>
+
+
+    <!-- ═══════════════════════════════════════════════════
+         CONNECTIONS — many with vulnerabilities
+    ═══════════════════════════════════════════════════ -->
+
+    <!-- Internet → Corporate (normal) -->
+    <mxCell id="e1" value="HTTP/HTTPS" edge="1" source="internet" target="corp_server" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Corporate → SCADA — DIRECT, no firewall! (ARCH-001 trigger) -->
+    <mxCell id="e2" value="RDP" edge="1" source="corp_net" target="scada_server" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Corp server → corp net -->
+    <mxCell id="e3" value="Ethernet" edge="1" source="corp_server" target="corp_net" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- EWS → corp net -->
+    <mxCell id="e4" value="Ethernet" edge="1" source="ews" target="corp_net" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Internet → SCADA — direct internet to OT! (ARCH-002 trigger) -->
+    <mxCell id="e5" value="HTTP" edge="1" source="internet" target="scada_server" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- SCADA → Historian (single connection — AVAIL-001) -->
+    <mxCell id="e6" value="OPC DA" edge="1" source="scada_server" target="historian" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- SCADA → HMI1 -->
+    <mxCell id="e7" value="OPC DA" edge="1" source="scada_server" target="hmi1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- EWS → PLC1 — direct (ARCH-005 trigger) -->
+    <mxCell id="e8" value="S7 Protocol" edge="1" source="ews" target="plc1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- HMI1 → PLC1 — Modbus TCP (PROTO-001 trigger) -->
+    <mxCell id="e9" value="Modbus TCP" edge="1" source="hmi1" target="plc1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- HMI1 → PLC2 — Modbus TCP -->
+    <mxCell id="e10" value="Modbus TCP" edge="1" source="hmi1" target="plc2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- SCADA → PLC3 — EtherNet/IP -->
+    <mxCell id="e11" value="EtherNet/IP" edge="1" source="scada_server" target="plc3" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PLC1 → Sensor1 -->
+    <mxCell id="e12" value="4-20mA / HART" edge="1" source="plc1" target="sensor1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PLC1 → Sensor2 -->
+    <mxCell id="e13" value="4-20mA" edge="1" source="plc1" target="sensor2" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PLC2 → Valve1 -->
+    <mxCell id="e14" value="Modbus RTU" edge="1" source="plc2" target="valve1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PLC3 → Pump1 -->
+    <mxCell id="e15" value="PROFIBUS DP" edge="1" source="plc3" target="pump1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- PLC3 → RTU1 — DNP3 unauthenticated (PROTO-002 trigger) -->
+    <mxCell id="e16" value="DNP3" edge="1" source="plc3" target="rtu1" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Corp net → Historian — direct IT to OT historian (ARCH-001) -->
+    <mxCell id="e17" value="FTP" edge="1" source="corp_net" target="historian" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

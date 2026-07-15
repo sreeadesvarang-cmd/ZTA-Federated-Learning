@@ -1,0 +1,35 @@
+# ---- Secrets ----
+.env
+**/.env
+
+# ---- Datasets (too large for GitHub) ----
+WaDi/
+data/*.csv
+*.zip
+
+# ---- Virtual environments ----
+venv/
+**/venv/
+env/
+.venv/
+
+# ---- Python caches ----
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# ---- OS files ----
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+logs/
+**/logs/
+*.log
+
+# ---- IDE ----
+.vscode/
+.idea/

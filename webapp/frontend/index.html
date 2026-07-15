@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FedZTA — Zero Trust Security Dashboard</title>
+  <meta name="description" content="FedZTA: AI-powered Federated Zero Trust Architecture for Industrial Control Systems. Real-time anomaly detection dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Background canvas for particle field ── -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- ── Top Header ── -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-dot" id="statusDot"></div>
+      <span class="logo-text">FedZTA</span>
+      <span class="logo-sub">Zero Trust Architecture</span>
+    </div>
+    <div class="header-center">
+      <div class="status-badge" id="statusBadge">
+        <span class="status-icon">●</span>
+        <span id="statusText">SYSTEM NOMINAL</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="mono">WADI ICS Network</span>
+      <span class="mono dim">20 Agents Active</span>
+    </div>
+  </header>
+
+  <!-- ── Main Grid ── -->
+  <main class="grid">
+
+    <!-- ── Left Panel: Live Log ── -->
+    <aside class="panel log-panel">
+      <div class="panel-header">
+        <span class="panel-title">AUDIT LOG</span>
+        <span class="panel-badge">LIVE</span>
+      </div>
+      <div class="log-scroll" id="logScroll"></div>
+    </aside>
+
+    <!-- ── Center: 2D Network Canvas ── -->
+    <section class="center-section">
+      <canvas id="networkCanvas"></canvas>
+      <div class="overlay-stats">
+        <div class="stat-item">
+          <span class="stat-label">ACCURACY</span>
+          <span class="stat-value" id="statAcc">98.57%</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">F1 SCORE</span>
+          <span class="stat-value" id="statF1">0.9741</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">THREATS BLOCKED</span>
+          <span class="stat-value" id="statBlocked">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">PACKETS SCANNED</span>
+          <span class="stat-value" id="statScanned">0</span>
+        </div>
+      </div>
+      <!-- Attack overlay -->
+      <div class="attack-overlay" id="attackOverlay">
+        <div class="attack-banner">
+          <div class="attack-icon">⚠</div>
+          <div class="attack-title">INTRUSION DETECTED</div>
+          <div class="attack-sub">FedZTA has classified this input as a cyberattack</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Right Panel: Sandbox ── -->
+    <aside class="panel sandbox-panel">
+      <div class="panel-header">
+        <span class="panel-title">LIVE THREAT SANDBOX</span>
+        <span class="panel-badge warning">INTERACTIVE</span>
+      </div>
+      <p class="sandbox-desc">Manipulate ICS sensor values and send them through the FedZTA neural network in real-time.</p>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label>Water Valve Pressure</label>
+          <span class="slider-val mono" id="val-pressure">50 PSI</span>
+        </div>
+        <div class="slider-track">
+          <input type="range" id="sl-pressure" min="0" max="1000" value="50" step="1" />
+          <div class="slider-range-labels"><span>0</span><span>Safe: 20–80</span><span>1000</span></div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label>System Flow Rate</label>
+          <span class="slider-val mono" id="val-flow">55 L/s</span>
+        </div>
+        <div class="slider-track">
+          <input type="range" id="sl-flow" min="0" max="200" value="55" step="1" />
+          <div class="slider-range-labels"><span>0</span><span>Safe: 10–100</span><span>200</span></div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label>Network Traffic Volume</label>
+          <span class="slider-val mono" id="val-network">250 Mbps</span>
+        </div>
+        <div class="slider-track">
+          <input type="range" id="sl-network" min="0" max="1000" value="250" step="1" />
+          <div class="slider-range-labels"><span>0</span><span>Safe: 50–500</span><span>1000</span></div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <label>Valve Status</label>
+          <span class="slider-val mono" id="val-valve">OPEN</span>
+        </div>
+        <div class="slider-track">
+          <input type="range" id="sl-valve" min="0" max="1" value="1" step="0.01" />
+          <div class="slider-range-labels"><span>CLOSED</span><span></span><span>OPEN</span></div>
+        </div>
+      </div>
+
+      <button class="send-btn" id="sendBtn" onclick="sendToModel()">
+        <span class="send-icon">⚡</span>
+        SEND TO FedZTA MODEL
+      </button>
+
+      <button class="reset-btn" id="resetBtn" onclick="resetSystem()">
+        ↺ RESET TO NORMAL
+      </button>
+
+      <!-- Claude Report Box -->
+      <div class="report-box" id="reportBox" style="display:none;">
+        <div class="report-header">
+          <span>🤖 Claude AI Threat Analysis</span>
+        </div>
+        <div class="report-content" id="reportContent"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

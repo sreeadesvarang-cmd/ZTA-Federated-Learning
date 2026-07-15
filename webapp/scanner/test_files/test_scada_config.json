@@ -1,0 +1,203 @@
+{
+  "_comment": "Simulated SCADA System Configuration Export — Water Distribution Network",
+  "_note": "TEST FILE — Contains intentional security vulnerabilities for scanner testing",
+  "system": {
+    "name": "CityWater SCADA v4.2",
+    "vendor": "Wonderware",
+    "version": "InTouch 2020 R2",
+    "exportDate": "2024-03-15",
+    "operator": "City Water Authority"
+  },
+
+  "network": {
+    "topology": "flat",
+    "segmentation": false,
+    "vlan": false,
+    "firewall": false,
+    "dmz": false,
+    "subnets": [
+      {
+        "name": "OT_CONTROL",
+        "range": "10.0.0.0/16",
+        "devices": ["all_plcs", "all_hmis", "historian", "scada_server", "engineering_ws"]
+      },
+      {
+        "name": "CORPORATE",
+        "range": "192.168.1.0/24",
+        "gatewayToOT": "192.168.1.1",
+        "firewallBetween": false
+      }
+    ]
+  },
+
+  "devices": [
+    {
+      "id": "SCADA_MAIN",
+      "name": "SCADA Server",
+      "type": "SCADA",
+      "vendor": "Wonderware",
+      "model": "Wonderware System Platform 2020",
+      "ip": "10.0.1.10",
+      "os": "Windows Server 2016",
+      "lastPatch": "2022-06-15",
+      "remoteAccess": {
+        "rdp": true,
+        "port": 3389,
+        "mfa": false,
+        "vpn": false
+      }
+    },
+    {
+      "id": "PLC_01",
+      "name": "Siemens S7-1500 — Pump Station A",
+      "type": "PLC",
+      "vendor": "Siemens",
+      "model": "S7-1515-2 PN",
+      "firmware": "V2.1.0",
+      "ip": "10.0.2.10",
+      "protocols": ["Modbus TCP", "S7comm", "PROFINET"],
+      "modbusTCP": {
+        "enabled": true,
+        "port": 502,
+        "authentication": "none",
+        "allowWrite": true,
+        "allowedHosts": "any"
+      },
+      "credentials": {
+        "username": "admin",
+        "password": "admin",
+        "lastChanged": "never"
+      }
+    },
+    {
+      "id": "PLC_02",
+      "name": "Allen Bradley ControlLogix 5580 — Filtration",
+      "type": "PLC",
+      "vendor": "Rockwell Automation",
+      "model": "ControlLogix 5580",
+      "firmware": "V32.011",
+      "ip": "10.0.2.11",
+      "protocols": ["EtherNet/IP", "Modbus TCP"],
+      "credentials": {
+        "username": "admin",
+        "password": "1234",
+        "lastChanged": "2020-01-01"
+      }
+    },
+    {
+      "id": "RTU_REMOTE_01",
+      "name": "Modicon M340 — Remote Booster Station",
+      "type": "RTU",
+      "vendor": "Schneider Electric",
+      "model": "Modicon M340",
+      "firmware": "V3.0",
+      "ip": "10.0.3.40",
+      "protocols": ["DNP3", "Modbus TCP"],
+      "dnp3": {
+        "port": 20000,
+        "secureAuthentication": false,
+        "allowedMasters": "any"
+      },
+      "internet_accessible": true,
+      "publicIP": "203.45.67.89"
+    },
+    {
+      "id": "HMI_01",
+      "name": "Siemens SIMATIC TP1500 — Control Room",
+      "type": "HMI",
+      "vendor": "Siemens",
+      "model": "SIMATIC TP1500 Comfort",
+      "ip": "10.0.1.30",
+      "webInterface": {
+        "protocol": "HTTP",
+        "port": 80,
+        "authentication": "basic",
+        "tls": false
+      },
+      "vnc": {
+        "enabled": true,
+        "port": 5900,
+        "password": "admin"
+      }
+    },
+    {
+      "id": "HISTORIAN_01",
+      "name": "OSIsoft PI Historian",
+      "type": "Historian",
+      "vendor": "OSIsoft",
+      "model": "PI Data Archive 2023",
+      "ip": "10.0.1.20",
+      "singleConnection": true,
+      "redundancy": false,
+      "remoteAccess": {
+        "rdp": true,
+        "telnet": true,
+        "ftp": true
+      }
+    },
+    {
+      "id": "EWS_01",
+      "name": "Engineering Workstation",
+      "type": "Engineering Workstation",
+      "ip": "10.0.1.50",
+      "software": ["TIA Portal V17", "RSLogix 5000"],
+      "directPLCAccess": true,
+      "antivirusInstalled": false,
+      "windowsUpdates": "disabled",
+      "usbPortsEnabled": true
+    }
+  ],
+
+  "communications": [
+    {
+      "from": "SCADA_MAIN",
+      "to": "PLC_01",
+      "protocol": "Modbus TCP",
+      "port": 502,
+      "encrypted": false,
+      "authenticated": false
+    },
+    {
+      "from": "SCADA_MAIN",
+      "to": "PLC_02",
+      "protocol": "EtherNet/IP",
+      "port": 44818,
+      "encrypted": false,
+      "authenticated": false
+    },
+    {
+      "from": "SCADA_MAIN",
+      "to": "RTU_REMOTE_01",
+      "protocol": "DNP3",
+      "port": 20000,
+      "secureAuth": false
+    },
+    {
+      "from": "CORPORATE",
+      "to": "SCADA_MAIN",
+      "protocol": "RDP",
+      "firewall": false,
+      "note": "Direct corporate-to-SCADA RDP — no VPN or jump server"
+    },
+    {
+      "from": "INTERNET",
+      "to": "RTU_REMOTE_01",
+      "protocol": "Modbus TCP",
+      "note": "RTU has public IP — Modbus port 502 internet-accessible via NAT"
+    }
+  ],
+
+  "securityPosture": {
+    "overallRating": "POOR",
+    "lastSecurityAudit": "2019-11-01",
+    "incidentResponsePlan": false,
+    "networkMonitoring": false,
+    "intrusionDetection": false,
+    "patchManagement": "ad-hoc",
+    "passwordPolicy": "none",
+    "mfaEnabled": false,
+    "encryptionInTransit": false,
+    "backupFrequency": "monthly",
+    "disasterRecoveryPlan": false
+  }
+}

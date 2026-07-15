@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     Simulated Siemens TIA Portal Project Export
+     Water Treatment Plant — Zone B Control System
+     Exported: 2024-03-15  Version: TIA Portal V17
+     *** TEST FILE — Contains intentional vulnerabilities ***
+     ============================================================ -->
+
+<TIAPortalProject version="17.0" exportDate="2024-03-15T09:32:11">
+
+  <ProjectInfo>
+    <Name>WTP_ZoneB_Control</Name>
+    <Author>eng.sreeadesvaran</Author>
+    <Plant>Citywater Treatment Plant — Zone B</Plant>
+    <LastModified>2024-03-14</LastModified>
+  </ProjectInfo>
+
+  <!-- ── Hardware Configuration ─────────────────────────────── -->
+  <HardwareConfig>
+
+    <Device id="PLC_MAIN" model="Siemens S7-1500" firmware="V2.1.0">
+      <CPU model="CPU 1515-2 PN" ipAddress="10.0.2.10" subnetMask="255.255.255.0" />
+      <Rack slot="0" description="Main Rack — Pump Hall" />
+      <!-- NOTE: Firmware V2.1.0 is outdated — V2.9.2 patches CVE-2022-38465 -->
+      <RemoteAccess enabled="true" protocol="Telnet" port="23" authentication="none" />
+      <WebServer enabled="true" protocol="HTTP" port="80" />
+      <OPCServer enabled="true" type="OPC DA" version="2.0" />
+    </Device>
+
+    <Device id="PLC_DOSING" model="Siemens S7-1500" firmware="V2.0.3">
+      <CPU model="CPU 1512SP-1 PN" ipAddress="10.0.2.11" subnetMask="255.255.255.0" />
+      <Rack slot="0" description="Chemical Dosing Control" />
+      <RemoteAccess enabled="true" protocol="Telnet" port="23" authentication="none" />
+      <FTPServer enabled="true" port="21" anonymousAccess="false" />
+    </Device>
+
+    <Device id="HMI_MAIN" model="Siemens SIMATIC TP1500" firmware="V16.0">
+      <IPAddress>10.0.1.30</IPAddress>
+      <WebAccess protocol="HTTP" port="80" authentication="basic" />
+      <VNCServer enabled="true" port="5900" password="admin" />
+      <!-- ⚠ Default VNC password left in place -->
+    </Device>
+
+    <Device id="RTU_REMOTE" model="Modicon M340" firmware="V3.0">
+      <IPAddress>10.0.3.40</IPAddress>
+      <Protocol>DNP3</Protocol>
+      <DNP3Config secureAuthentication="false" port="20000" />
+      <ModbusServer enabled="true" port="502" authentication="none" functionCodesAllowed="01,02,03,04,05,06,15,16" />
+      <!-- ⚠ Modbus write functions (05,06,15,16) exposed with no auth -->
+    </Device>
+
+    <Device id="HISTORIAN" model="OSIsoft PI Server 2023" ipAddress="10.0.1.20">
+      <Interfaces>
+        <Interface type="PI-OPC-DA" server="PLC_MAIN" />
+        <Interface type="PI-Modbus" server="RTU_REMOTE" port="502" />
+      </Interfaces>
+      <RemoteAccess protocol="RDP" port="3389" />
+    </Device>
+
+  </HardwareConfig>
+
+  <!-- ── Network Configuration ──────────────────────────────── -->
+  <NetworkConfig>
+    <Subnet id="OT_LAN" ipRange="10.0.0.0/16" vlan="none" segmentation="flat">
+      <!-- ⚠ Entire OT network on a single flat /16 subnet with no VLANs -->
+      <Members>PLC_MAIN, PLC_DOSING, HMI_MAIN, RTU_REMOTE, HISTORIAN, SCADA_SERVER</Members>
+    </Subnet>
+
+    <Subnet id="CORP_LAN" ipRange="192.168.1.0/24">
+      <Members>ENGINEERING_PC, CORP_SERVER, DOMAIN_CONTROLLER</Members>
+    </Subnet>
+
+    <!-- ⚠ Direct route between CORP_LAN and OT_LAN — no firewall -->
+    <Route src="CORP_LAN" dst="OT_LAN" gateway="192.168.1.1" firewall="none" />
+
+    <Firewall present="false" />
+    <!-- ⚠ No firewall defined in network config -->
+
+  </NetworkConfig>
+
+  <!-- ── User Accounts ──────────────────────────────────────── -->
+  <UserAccounts>
+    <User id="1" name="admin"     password="admin"       role="Administrator" lastChanged="never" />
+    <User id="2" name="operator"  password="1234"        role="Operator"      lastChanged="2022-01-01" />
+    <User id="3" name="engineer"  password="password123" role="Engineer"      lastChanged="2021-06-15" />
+    <User id="4" name="service"   password="siemens"     role="Maintenance"   lastChanged="never" />
+    <!-- ⚠ All accounts using default/weak passwords, several never changed -->
+  </UserAccounts>
+
+  <!-- ── Communication Protocols ────────────────────────────── -->
+  <Protocols>
+    <Protocol name="Modbus TCP" port="502" authentication="none" encryption="none"
+              writeAccessEnabled="true" note="All registers readable and writable by any host on OT_LAN" />
+    <Protocol name="DNP3"       port="20000" secureAuth="false"
+              note="DNP3 SA5 not configured — unauthenticated OPERATE commands accepted" />
+    <Protocol name="S7comm"     port="102"  note="Siemens proprietary — no encryption pre-V2.9" />
+    <Protocol name="OPC DA"     note="DCOM-based legacy OPC, requires wide port range 1024-65535" />
+    <Protocol name="Telnet"     port="23"   note="Used for remote PLC maintenance — cleartext" />
+    <Protocol name="FTP"        port="21"   note="Used for firmware upload to PLC_DOSING" />
+    <Protocol name="HTTP"       port="80"   note="HMI web interface — no TLS" />
+    <Protocol name="VNC"        port="5900" note="HMI remote access — weak password" />
+    <Protocol name="RDP"        port="3389" note="Historian remote access" />
+  </Protocols>
+
+  <!-- ── Safety Configuration ───────────────────────────────── -->
+  <SafetyConfig>
+    <SIS present="false" />
+    <!-- ⚠ No Safety Instrumented System configured -->
+    <EmergencyShutdown type="manual_only" automaticTrip="false" />
+    <SafetyInterlock chemicalDosing="none" overPressureProtection="none" />
+  </SafetyConfig>
+
+  <!-- ── Patch / Firmware Status ────────────────────────────── -->
+  <PatchStatus>
+    <Device ref="PLC_MAIN"    firmwareCurrent="V2.1.0" latestAvailable="V2.9.2"
+            patchesMissing="CVE-2022-38465, CVE-2019-13945, CVE-2021-37185" />
+    <Device ref="PLC_DOSING"  firmwareCurrent="V2.0.3" latestAvailable="V2.9.2"
+            patchesMissing="CVE-2022-38465" />
+    <Device ref="RTU_REMOTE"  firmwareCurrent="V3.0"   latestAvailable="V3.4"
+            patchesMissing="CVE-2021-22779, CVE-2022-45788" />
+    <Device ref="HMI_MAIN"    firmwareCurrent="V16.0"  latestAvailable="V18.0"
+            patchesMissing="Multiple" />
+  </PatchStatus>
+
+</TIAPortalProject>

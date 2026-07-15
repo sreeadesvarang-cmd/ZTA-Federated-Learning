@@ -1,0 +1,64 @@
+ICS NETWORK ARCHITECTURE REVIEW
+Water Treatment Plant — Site B
+Document: WTP-B-ARCH-2024-001
+Prepared: 2024-03-15
+
+=== EXECUTIVE OVERVIEW ===
+This document describes the process and instrumentation architecture for
+the City Water Authority Site B treatment facility. The facility operates
+24/7 and processes approximately 50 megalitres per day.
+
+=== NETWORK TOPOLOGY ===
+The control system network is built on a flat Ethernet architecture with
+no VLAN segmentation. All devices including PLCs, HMIs, and the corporate
+WAN connection share the same 10.0.0.0/16 subnet. No firewall is present
+between the corporate network and the OT control network.
+
+Remote access is provided directly via RDP to the SCADA server without
+a jump server or VPN. The SCADA server is reachable from the internet
+on TCP port 3389.
+
+=== CONTROL DEVICES ===
+Primary PLC: Siemens S7-1500 CPU 1515-2 PN
+  - Firmware: V2.1.0 (outdated, current is V2.9.2)
+  - Protocols: Modbus TCP port 502 (no authentication)
+  - S7comm port 102 (unencrypted)
+  - Remote management: Telnet port 23 (cleartext)
+
+Secondary PLC: Allen Bradley ControlLogix 5580
+  - Firmware: V32.011
+  - Protocols: EtherNet/IP port 44818, Modbus TCP port 502
+  - Default credentials in use: admin/1234
+
+RTU (Remote Booster Station): Modicon M340
+  - Protocols: DNP3 port 20000 (Secure Authentication not configured)
+  - Modbus TCP port 502 write access enabled
+
+HMI: Siemens SIMATIC TP1500
+  - Web interface running on HTTP port 80 (no TLS)
+  - VNC server enabled on port 5900, password: admin
+
+=== HISTORIAN ===
+OSIsoft PI Historian — single connection to control network
+No redundancy configured. Loss of connection = loss of all data archiving.
+
+=== SAFETY SYSTEMS ===
+No Safety Instrumented System (SIS) is currently installed.
+Emergency shutdown is manual-only. No automatic trip on overpressure.
+No chemical dosing safety interlock is configured.
+
+=== PATCH STATUS ===
+PLC firmware is 18 months behind current release.
+Windows patches on SCADA server last applied: June 2022.
+Antivirus definitions on Engineering Workstation: disabled.
+
+=== PROTOCOLS IN USE ===
+Modbus TCP (unauthenticated), DNP3 (no SA5), Telnet, FTP, HTTP,
+OPC DA (DCOM-based legacy), RDP, VNC
+
+=== RECOMMENDATIONS (OUTSTANDING) ===
+1. Implement firewall between corporate and OT networks
+2. Replace Telnet with SSH on all PLCs
+3. Upgrade Siemens S7-1500 firmware to V2.9.2 (patches CVE-2022-38465)
+4. Configure DNP3 Secure Authentication v5
+5. Deploy Safety Instrumented System per IEC 61511
